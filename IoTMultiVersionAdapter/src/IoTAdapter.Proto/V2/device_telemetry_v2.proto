@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+package iot.telemetry.v2;
+
+option csharp_namespace = "IoTAdapter.Proto.V2";
+
+// V2 Protocol — July release (breaking changes from V1)
+// - device_id → device_uuid (rename)
+// - temperature, humidity → sensor_readings (merge into collection)
+// - battery_level → power_info.battery_percentage (restructure into nested)
+// - status (string) → device_state (enum, type change)
+// - timestamp → recorded_at (rename)
+// - Added: firmware_version, geo_location, connection_protocol
+
+enum DeviceStateV2 {
+  DEVICE_STATE_UNKNOWN = 0;
+  DEVICE_STATE_ACTIVE = 1;
+  DEVICE_STATE_INACTIVE = 2;
+  DEVICE_STATE_MAINTENANCE = 3;
+  DEVICE_STATE_ERROR = 4;
+}
+
+enum SensorTypeV2 {
+  SENSOR_TYPE_UNKNOWN = 0;
+  SENSOR_TYPE_TEMPERATURE = 1;
+  SENSOR_TYPE_HUMIDITY = 2;
+  SENSOR_TYPE_PRESSURE = 3;
+  SENSOR_TYPE_LIGHT = 4;
+  SENSOR_TYPE_MOTION = 5;
+}
+
+enum ConnectionProtocolV2 {
+  CONNECTION_PROTOCOL_UNKNOWN = 0;
+  CONNECTION_PROTOCOL_MQTT = 1;
+  CONNECTION_PROTOCOL_COAP = 2;
+  CONNECTION_PROTOCOL_HTTP = 3;
+}
+
+message SensorReadingV2 {
+  SensorTypeV2 sensor_type = 1;
+  double value = 2;
+  string unit = 3;
+  int64 read_at = 4;            // Unix epoch millis
+}
+
+message PowerInfoV2 {
+  double battery_percentage = 1;
+  bool is_charging = 2;
+}
+
+message GeoLocationV2 {
+  double latitude = 1;
+  double longitude = 2;
+  double altitude = 3;
+}
+
+message DeviceTelemetryV2 {
+  string device_uuid = 1;                          // renamed from device_id
+  repeated SensorReadingV2 sensor_readings = 2;    // merged from individual fields
+  PowerInfoV2 power_info = 3;                      // restructured from flat field
+  DeviceStateV2 device_state = 4;                  // renamed + type change
+  int64 recorded_at = 5;                           // renamed from timestamp
+  string firmware_version = 6;                     // new field
+  GeoLocationV2 geo_location = 7;                  // new field
+  ConnectionProtocolV2 connection_protocol = 8;    // new field
+}

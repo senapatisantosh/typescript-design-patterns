@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\IoTAdapter.Domain\IoTAdapter.Domain.csproj" />
+    <ProjectReference Include="..\IoTAdapter.Proto\IoTAdapter.Proto.csproj" />
+    <ProjectReference Include="..\IoTAdapter.Adapters\IoTAdapter.Adapters.csproj" />
+    <ProjectReference Include="..\IoTAdapter.SchemaDrift\IoTAdapter.SchemaDrift.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package iot.telemetry.v1;
+
+option csharp_namespace = "IoTAdapter.Proto.V1";
+
+// V1 Protocol — January release
+// Flat structure, string-based status, individual sensor fields
+message DeviceTelemetryV1 {
+  string device_id = 1;
+  double temperature = 2;
+  double humidity = 3;
+  double battery_level = 4;       // 0.0 - 100.0
+  string status = 5;              // "online", "offline", "error"
+  int64 timestamp = 6;            // Unix epoch millis
+}
